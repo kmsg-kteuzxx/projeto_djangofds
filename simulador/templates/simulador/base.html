@@ -11,13 +11,28 @@
        fidelidade do time de design)
        Cores da marca: #180E29 (fundo), #FFFFFF (texto), #6D28D9 e #9333EA
        Regras: botões e cards lisos, cantos suaves, sem sombras nem efeitos.
-       Fonte: Inter, alternativa gratuita (licença OFL) à Aktiv Grotesk do
-       Figma, em todo o site (títulos, textos e valores).
+       Fontes (guia do time de design), com alternativas gratuitas (OFL):
+         - Primária   Bank Gothic Md BT -> Michroma (título da abertura)
+         - Secundária Aktiv Grotesk     -> Inter (títulos internos, rótulos,
+                                           botões, cards, corpo do texto)
+         - Apoio      Input Mono        -> JetBrains Mono (valores, impacto
+                                           financeiro, contador, cronômetro)
+       Card "sem IoT": vinho #A94B69 (paleta atualizada).
        =================================================================== */
     @font-face {
       font-family: "Inter";
       src: url("/static/simulador/fonts/inter.woff") format("woff");
       font-weight: 100 900; font-display: swap;
+    }
+    @font-face {
+      font-family: "Michroma";
+      src: url("/static/simulador/fonts/michroma.woff") format("woff");
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("/static/simulador/fonts/jetbrains-mono.woff") format("woff");
+      font-weight: 100 800; font-display: swap;
     }
 
     :root {
@@ -32,14 +47,15 @@
       --violeta-escuro: #6D28D9;   /* Hover e alternativa selecionada */
       /* Significado */
       --verde: #10B981;            /* Dado positivo / Com a Bzu */
-      --vermelho: #EF4444;         /* Sem IoT */
+      --vermelho: #A94B69;         /* Vinho: resultado sem IoT */
+      --rosa: #F6AEC4;             /* Rosa claro: valor sem IoT */
       /* Texto */
       --texto: #FFFFFF;
       --suave: #B4AFC7;            /* Cinza lavanda */
 
       --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --fonte-titulo: var(--fonte-texto);
-      --fonte-dados: var(--fonte-texto);   /* valores usam números alinhados (tabular-nums) */
+      --fonte-titulo: "Michroma", var(--fonte-texto);
+      --fonte-dados: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
       --raio: 18px;
       --raio-pequeno: 12px;
@@ -348,14 +364,14 @@
        gradientes, brilhos ou sombras; botões em pílula; textos em Inter.
        =================================================================== */
     a { color: #D8B4FE; }
-    .marca img { height: 28px; }
+    .marca img { height: 40px; }   /* logo com a nuvem + IoTSim no canto superior esquerdo */
     .marca-bzu { display: flex; align-items: center; }
     .marca-bzu img { height: 30px; width: auto; display: block; opacity: .9; }
     header .direita { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; justify-content: flex-end; }
     .ponto.atual { box-shadow: none; border-color: #fff; }
     .ponto.feito { background: var(--violeta); border-color: var(--violeta); }
 
-    h1.titulo-abertura { font-family: var(--fonte-texto); font-weight: 700; text-transform: none; letter-spacing: -.3px; text-shadow: none; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+    h1.titulo-abertura { font-family: var(--fonte-titulo); font-weight: 400; text-transform: uppercase; letter-spacing: 1px; text-shadow: none; font-size: clamp(1.5rem, 4vw, 2.2rem); }
     .logo-abertura { display: block; width: min(440px, 86%); height: auto; margin: 24px auto 36px; }
 
     .badge {
@@ -376,14 +392,16 @@
     .botao.secundario { border: 1px solid rgba(255, 255, 255, .35); }
     .botao.secundario:hover { background: var(--card-hover); }
 
-    /* Rótulos e valores na fonte do texto (sem fonte mono) */
-    .rotulo { font-family: var(--fonte-texto); font-size: .85rem; font-weight: 700; letter-spacing: .3px; text-transform: none; }
-    .valor { font-family: var(--fonte-texto); font-weight: 700; }
-    .contador, .rotulo-cabecalho { font-family: var(--fonte-texto); letter-spacing: 0; text-transform: none; font-size: .95rem; }
-    .etiqueta { font-family: var(--fonte-texto); font-size: .78rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
-    table.ranking th { font-family: var(--fonte-texto); font-size: .85rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
-    table.ranking td.num { font-family: var(--fonte-texto); font-variant-numeric: tabular-nums; }
-    .tempo { font-family: var(--fonte-texto); font-size: .95rem; margin-top: 28px; }
+    /* Rótulos na fonte secundária (Medium); valores, contador e cronômetro na fonte de apoio (mono) */
+    .rotulo { font-family: var(--fonte-texto); font-size: .85rem; font-weight: 500; letter-spacing: .3px; text-transform: none; }
+    .valor { font-family: var(--fonte-dados); font-weight: 700; letter-spacing: -.3px; }
+    .rotulo-cabecalho { font-family: var(--fonte-texto); font-weight: 500; letter-spacing: 0; text-transform: none; font-size: .95rem; }
+    .contador { font-family: var(--fonte-dados); letter-spacing: 0; text-transform: none; font-size: .9rem; }
+    .etiqueta { font-family: var(--fonte-texto); font-size: .78rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+    table.ranking th { font-family: var(--fonte-texto); font-size: .85rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+    table.ranking td.num { font-family: var(--fonte-dados); font-variant-numeric: tabular-nums; }
+    .tempo { font-family: var(--fonte-dados); font-size: .9rem; margin-top: 28px; }
+    .negativo { color: var(--rosa); }
     .tempo .icone { display: none; }
     details.aprendizado summary::after { font-family: var(--fonte-texto); }
     .campo input:focus, .campo textarea:focus, .campo select:focus { box-shadow: none; border-color: #fff; }
@@ -432,19 +450,30 @@
     .opcao:has(input:checked) .letra { background: #fff; border-color: #fff; color: var(--violeta-escuro); }
     .opcao .descricao-opcao { font-family: var(--fonte-texto); color: rgba(255, 255, 255, .88); font-size: .92rem; }
 
-    /* T5 e T7: cards "sem IoT" (vermelho) e "com IoT" (verde) cheios */
-    .card.sem, .card.com { color: #180E29; border: none; box-shadow: none; }
-    .card.sem { background: var(--vermelho); }
-    .grade.duas > .card.sem { order: -1; }   /* protótipo: vermelho sempre à esquerda */
-    .card.com { background: var(--verde); }
-    .card.sem .rotulo, .card.com .rotulo, .card.sem .suave, .card.com .suave,
-    .card.sem .metrica small, .card.com .metrica small { color: rgba(24, 14, 41, .82); }
-    .card.sem .valor, .card.com .valor { color: #180E29; }
-    .card.sem .metrica, .card.com .metrica { border-bottom-color: rgba(24, 14, 41, .22); }
+    /* T5 e T7: cards "sem IoT" (vinho) e "com IoT" (jade) em vidro escuro:
+       fundo escuro com degradê suave da cor, borda fina e valores em tom claro */
+    .card.sem, .card.com, .card.metrica-grande { color: #F5F0FA; box-shadow: none; }
+    .card.sem, .card.metrica-grande {
+      background: linear-gradient(145deg, rgba(169, 75, 105, .42) 0%, rgba(169, 75, 105, .12) 60%, rgba(169, 75, 105, .06) 100%), var(--fundo);
+      border: 1px solid rgba(169, 75, 105, .55);
+    }
+    .card.com {
+      background: linear-gradient(145deg, rgba(59, 156, 131, .40) 0%, rgba(59, 156, 131, .12) 60%, rgba(59, 156, 131, .06) 100%), var(--fundo);
+      border: 1px solid rgba(59, 156, 131, .55);
+    }
+    .grade.duas > .card.sem { order: -1; }   /* protótipo: "sem IoT" sempre à esquerda */
+    .card.sem .rotulo { color: var(--rosa); }
+    .card.com .rotulo { color: #A0E6D0; }
+    .card.sem h3, .card.com h3 { color: #F5F0FA; }
+    .card.sem .suave, .card.com .suave, .card.metrica-grande .suave,
+    .card.sem .metrica small, .card.com .metrica small { color: rgba(245, 240, 250, .72); }
+    .card.sem .valor, .card.sem .valor.negativo, .card.sem .valor.positivo { color: var(--rosa); }
+    .card.com .valor, .card.com .valor.positivo { color: #A0E6D0; }
+    .card.sem .metrica, .card.com .metrica { border-bottom-color: rgba(245, 240, 250, .12); }
 
-    /* T6: card de prejuízo acumulado em vermelho */
-    .card.metrica-grande { background: var(--vermelho); border: none; color: #180E29; }
-    .card.metrica-grande .suave, .card.metrica-grande .valor { color: #180E29; }
+    /* T6: card de prejuízo acumulado no mesmo efeito vinho */
+    .card.metrica-grande .valor { color: var(--rosa); }
+    .card.metrica-grande .valor.positivo { color: #A0E6D0; }
 
     /* T7: "Dashboard" roxo com os indicadores */
     .painel-roxo { background: var(--violeta); border-radius: var(--raio); padding: 22px; margin: 4px 0 18px; }
